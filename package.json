@@ -1,8 +1,8 @@
 {
-  "name": "course-template",
+  "name": "ms-course-template",
   "version": "1.0.0",
   "private": true,
-  "description": "Study Buddy course template: shared engine (Express API + study SPA) plus a sample course. Real courses sync the engine from here.",
+  "description": "Microsoft Study Buddy course template: shared engine (Express API + study SPA) plus a sample course. Microsoft courses sync the engine from here.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -21,7 +21,8 @@
     "sync:template": "node scripts/sync-template.js"
   },
   "keywords": [
-    "comptia",
+    "microsoft",
+    "azure",
     "study",
     "exam",
     "sqlite",
@@ -43,8 +44,10 @@
     "uuid": "^14.0.3"
   },
   "optionalDependencies": {
-    "nodemon": "^3.1.14",
     "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   },
   "license": "MIT"
 }
