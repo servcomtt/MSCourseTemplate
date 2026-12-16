@@ -249,3 +249,15 @@ Smaller sites, with the readable sources unchanged.
   the Topics tab. A chapter without them shows a short "No tips" card. Tab indices stay stable for saved state and
   URLs: Tips is index 6 (slug `tips`) and `CH_TAB_ORDER` sets the display order; tab buttons and sidebar links carry
   `data-tab`. Same change as isc2-template-v3 in ISC2CourseTemplate.
+
+## ms-template-v15
+
+- Optional code layout per course, set in `course.config.js` `code: { walkthrough, examplesPage }`:
+  - `walkthrough: 'guide'` shows each topic's code sample dark and syntax-highlighted (Python), with a
+    "Line-by-line guide" button that opens a two-pane dialog: click a line, or use the arrow keys, to read its
+    `codeExplain` note; Previous/Next buttons, Escape closes, focus returns to the button. Default `'list'` keeps the
+    ms-template-v3 layout (plain code with the notes listed underneath).
+  - `examplesPage: true` adds a "Code examples" page (sidebar, under Review) listing every topic's code sample by
+    chapter, with the same guide inline. Off by default; the page is removed when it is off or no topic has code.
+  - This restores the AI-103 app's original code walkthrough, which the port had replaced with the list layout.
+- Test: `tests/ms-v15-code-guide.test.js`.

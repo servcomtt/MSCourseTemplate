@@ -8,7 +8,7 @@
 // After editing, run: node scripts/build-content.js
 module.exports = {
   // Template version this course's engine files were last synced from (written by scripts/sync-template.js).
-  templateVersion: 'ms-template-v14',
+  templateVersion: 'ms-template-v15',
 
   // Identity
   slug: 'example',                 // lowercase; db course slug, window.SB_COURSE, docker names
@@ -45,6 +45,12 @@ module.exports = {
   // build-content.js moves keys when one position holds more than 40%). Turn it off when porting a course whose learners
   // have saved per-answer quiz choices.
   // quiz: { rebalanceOptions: false },
+
+  // ms-template-v15 (optional): how topic code samples are shown. walkthrough 'list' (default) prints the codeExplain
+  // notes as a list under the code; 'guide' shows dark, syntax-highlighted code with a "Line-by-line guide" button that
+  // opens a two-pane dialog (click a line, or use the arrow keys, to read its explanation). examplesPage: true adds a
+  // "Code examples" page listing every topic's code sample by chapter, with the same guide inline.
+  // code: { walkthrough: 'guide', examplesPage: true },
 
   // Code labs (lab type 'code-lab') run Python in the browser with Skulpt from jsDelivr. true adds that origin to the CSP.
   codeLabs: { skulpt: false },

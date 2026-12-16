@@ -200,6 +200,11 @@ function courseText() {
 function legacyPairs() {
   return (course.legacyStorage || []).filter((p) => p && p.from).map((p) => (p.toKey ? { from: String(p.from), toKey: String(p.toKey) } : { from: String(p.from), to: String(p.to) }));
 }
+// ms-template-v15: course.config.js code: { walkthrough: 'list' (default) | 'guide', examplesPage: false (default) | true }.
+function codePublic() {
+  const c = course.code || {};
+  return { walkthrough: c.walkthrough === 'guide' ? 'guide' : 'list', examplesPage: !!c.examplesPage };
+}
 // Public, non-secret course settings for the browser (window.COURSE). Never put keys or private paths here.
 function coursePublic() {
   return {
@@ -212,6 +217,7 @@ function coursePublic() {
     vocab: { domain: V.domain, domains: V.domains, objective: V.objective, objectives: V.objectives },
     legacyStorage: legacyPairs(),
     ai: { topicArea: (course.ai && course.ai.topicArea) || 'concepts' },
+    code: codePublic(),
     templateVersion: course.templateVersion,
     chapters: chapters.map((c) => c.id),
   };

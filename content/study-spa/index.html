@@ -6,7 +6,7 @@
 <!--@@BEGIN course@@-->
 <title>Example Certification Study Buddy</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
-<script>var COURSE = window.COURSE = {"slug":"example","name":"Example Certification","shortName":"Example+","examCode":"EX0-001","storagePrefix":"example","exam":{"maxQuestions":30,"minutes":45,"passPct":75,"scoring":"scaled","passScaled":700,"maxScaled":1000},"vocab":{"domain":"Skill area","domains":"Skill areas","objective":"Skill","objectives":"Skills"},"legacyStorage":[],"ai":{"topicArea":"IT concepts"},"templateVersion":"ms-template-v14","chapters":["ch1","ch2"]};</script>
+<script>var COURSE = window.COURSE = {"slug":"example","name":"Example Certification","shortName":"Example+","examCode":"EX0-001","storagePrefix":"example","exam":{"maxQuestions":30,"minutes":45,"passPct":75,"scoring":"scaled","passScaled":700,"maxScaled":1000},"vocab":{"domain":"Skill area","domains":"Skill areas","objective":"Skill","objectives":"Skills"},"legacyStorage":[],"ai":{"topicArea":"IT concepts"},"code":{"walkthrough":"list","examplesPage":false},"templateVersion":"ms-template-v15","chapters":["ch1","ch2"]};</script>
 <style id="course-theme">body.theme-dark, body.theme-contrast { --dtext-1: #0092b8; }</style>
 <!--@@END course@@-->
 <!-- CSP for hosts that cannot set headers (GitHub Pages). frame-ancestors is not supported in meta CSP.
@@ -572,6 +572,64 @@
   .code-explain ol { margin: 0; padding-left: 0; list-style: none; }
   .code-explain li { padding: 3px 0; border-bottom: 1px dashed var(--border); }
   .code-explain .code-line { display: inline-block; min-width: 58px; font-weight: 700; color: var(--primary-text); }
+  /* ms-template-v15: course.config.js code.walkthrough 'guide' (dark highlighted code + "Line-by-line guide" dialog) and code.examplesPage */
+  :root { --py-bg: #1e1e1e; --py-fg: #d4d4d4; --py-keyword: #569cd6; --py-string: #ce9178; --py-comment: #6a9955; --py-number: #b5cea8; --py-function: #dcdcaa; --py-builtin: #4ec9b0; --py-decorator: #dcdcaa; --py-lnum: #9d9d9d; }
+  .cw-wrap { margin: 16px 0 14px; }
+  .cw-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; flex-wrap: wrap; }
+  .cw-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .cw-actions { display: flex; gap: 8px; align-items: center; }
+  .cw-btn { font-size: 12px; font-weight: 600; padding: 6px 12px; min-height: 32px; border-radius: 4px; border: 1px solid var(--primary); background: rgba(0,120,212,0.08); color: var(--primary-text); cursor: pointer; font-family: inherit; }
+  .cw-btn:hover { background: rgba(0,120,212,0.16); }
+  .cw-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  pre.cw-code { font-family: Consolas, 'Cascadia Code', Menlo, 'Courier New', monospace; font-size: 13px; line-height: 1.6; padding: 14px 16px; margin: 0; overflow: auto; white-space: pre-wrap; max-height: 260px; background: var(--py-bg); color: var(--py-fg); border: 1px solid #3c3c3c; border-radius: 4px; }
+  pre.cw-code:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .cw-code .py-k, .cw-line-code .py-k { color: var(--py-keyword); }
+  .cw-code .py-s, .cw-line-code .py-s { color: var(--py-string); }
+  .cw-code .py-c, .cw-line-code .py-c { color: var(--py-comment); font-style: italic; }
+  .cw-code .py-n, .cw-line-code .py-n { color: var(--py-number); }
+  .cw-code .py-f, .cw-line-code .py-f { color: var(--py-function); }
+  .cw-code .py-b, .cw-line-code .py-b { color: var(--py-builtin); }
+  .cw-code .py-d, .cw-line-code .py-d { color: var(--py-decorator); }
+  .cw-dialog[hidden] { display: none; }
+  .cw-dialog { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .cw-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
+  .cw-panel { position: relative; width: min(980px, 96vw); height: min(680px, 92vh); background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 16px 48px rgba(0,0,0,0.3); display: flex; flex-direction: column; overflow: hidden; }
+  .cw-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .cw-head h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .cw-close { border: none; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--text-muted); padding: 4px 10px; min-width: 44px; min-height: 44px; border-radius: 4px; }
+  .cw-close:hover { background: var(--bg); color: var(--text); }
+  .cw-body { display: grid; grid-template-columns: 1fr 1fr; flex: 1; min-height: 0; }
+  .cw-body.cw-inline { height: 420px; flex: none; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .cw-code-col, .cw-explain-col { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .cw-code-col { background: var(--py-bg); color: var(--py-fg); border-right: 1px solid #3c3c3c; }
+  .cw-col-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 14px 6px; flex-shrink: 0; }
+  .cw-code-col .cw-col-label { color: #c8c8c8; }
+  .cw-explain-col .cw-col-label { color: var(--text-muted); border-bottom: 1px solid var(--border); }
+  .cw-lines { flex: 1; overflow: auto; padding: 4px 0 12px; margin: 0; list-style: none; font-family: Consolas, 'Cascadia Code', Menlo, 'Courier New', monospace; font-size: 13px; line-height: 1.65; }
+  .cw-line { display: flex; gap: 10px; width: 100%; text-align: left; padding: 4px 12px; cursor: pointer; border: none; border-left: 3px solid transparent; background: transparent; color: var(--py-fg); font: inherit; align-items: flex-start; }
+  .cw-line:hover { background: rgba(255,255,255,0.06); }
+  .cw-line[aria-current="true"] { background: rgba(0,120,212,0.32); border-left-color: #3794ff; }
+  .cw-line:focus-visible { outline: 2px solid #3794ff; outline-offset: -2px; }
+  .cw-lnum { width: 32px; flex-shrink: 0; text-align: right; color: var(--py-lnum); user-select: none; font-size: 12px; padding-top: 1px; }
+  .cw-line-code { flex: 1; white-space: pre-wrap; }
+  .cw-explain { flex: 1; overflow: auto; padding: 14px 18px 18px; font-size: 15px; line-height: 1.75; }
+  .cw-explain code { font-family: Consolas, 'Courier New', monospace; font-size: 13px; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+  .cw-foot { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 12px 18px; flex-shrink: 0; border-top: 1px solid var(--border); background: var(--bg); }
+  .cw-foot .btn { min-width: 120px; min-height: 40px; }
+  .cw-count { font-size: 13px; font-weight: 600; min-width: 72px; text-align: center; }
+  .cw-inline-foot { display: flex; justify-content: center; gap: 14px; align-items: center; margin-top: 12px; }
+  @media (max-width: 760px) { .cw-body { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } .cw-code-col { border-right: none; border-bottom: 1px solid #3c3c3c; } }
+  .ce-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .ce-layout { grid-template-columns: 1fr; } }
+  .ce-nav { max-height: 560px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px 10px; }
+  .ce-mod { position: sticky; top: 0; z-index: 1; background: var(--bg); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-text); padding: 10px 4px 6px; margin: 4px 0 2px; border-bottom: 1px solid var(--border); }
+  .ce-item { display: block; width: 100%; text-align: left; background: none; border: none; border-left: 3px solid transparent; padding: 8px 10px; margin: 2px 0; border-radius: 6px; font-family: inherit; font-size: 13px; line-height: 1.4; color: var(--text); cursor: pointer; min-height: 36px; }
+  .ce-item:hover { background: var(--card-bg); border-left-color: var(--border); }
+  .ce-item[aria-current="true"] { background: var(--primary); border-left-color: var(--primary); color: #fff; font-weight: 600; }
+  .ce-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .ce-title { font-size: 16px; font-weight: 700; margin: 0; }
+  .ce-lesson { font-size: 12.5px; font-style: italic; color: var(--text-muted); margin: 2px 0 10px; }
+  .ce-view pre.cw-code { max-height: 480px; }
   .learn-labs-card .learn-lab-list a { color: var(--primary-text); }
   .learn-labs-card .ll-min { font-size: 12px; color: var(--text-muted); }
   .flashcard-back.fc-rich { overflow-y: auto; justify-content: flex-start; padding: 20px 24px; }
@@ -1782,6 +1840,9 @@
     <a href="#" onclick="showPage('acronyms', this)">
       <span class="ch-num">🃏</span> Acronym Flashcards
     </a>
+    <a href="#" id="nav-codeExamples" hidden onclick="showPage('codeExamples', this); return false;">
+      <span class="ch-num">{ }</span> Code examples
+    </a>
     <a href="#" onclick="showPage('terminology', this)">
       <span class="ch-num">T</span> Terminology
     </a>
@@ -2142,6 +2203,25 @@
           <button class="btn btn-primary" style="padding:12px 28px;font-size:15px" onclick="pqStart()">New Quiz (Same Settings) ▶</button>
           <button class="btn btn-outline" id="pq-retake-btn" style="padding:12px 28px;font-size:15px" onclick="pqRetakeMissed()">Retake Missed + Flagged ↩</button>
           <button class="btn btn-outline" style="padding:12px 28px;font-size:15px" onclick="pqGoSetup()">Change Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CODE EXAMPLES (ms-template-v15, shown when course.config.js code.examplesPage is true) ===== -->
+    <div id="page-codeExamples" class="page">
+      <div class="dashboard-hero">
+        <h2>Code examples</h2>
+        <p>Every code sample from the lessons in one place, grouped by chapter. Pick a lesson from the menu to view its code, then open the line-by-line guide.</p>
+        <div class="exam-meta">
+          <div><div class="label">Samples</div><div class="value" id="ce-count">0</div></div>
+          <div><div class="label">Source</div><div class="value">Lessons</div></div>
+        </div>
+      </div>
+      <div class="card" id="ce-card">
+        <h3>Lesson code</h3>
+        <div class="ce-layout">
+          <div class="ce-nav" id="ce-nav" role="group" aria-label="Lesson code samples"></div>
+          <div class="ce-view" id="ce-view"></div>
         </div>
       </div>
     </div>
@@ -2628,6 +2708,32 @@
 
 <!--@@END chapters@@-->
   </main><!-- /content -->
+
+<!-- ms-template-v15: line-by-line code guide dialog (course.config.js code.walkthrough: 'guide') -->
+<div id="cw-dialog" class="cw-dialog" hidden>
+  <div class="cw-backdrop" onclick="cwClose()"></div>
+  <div class="cw-panel" role="dialog" aria-modal="true" aria-labelledby="cw-title">
+    <div class="cw-head">
+      <h3 id="cw-title">Code walkthrough</h3>
+      <button type="button" class="cw-close" onclick="cwClose()" aria-label="Close the line-by-line guide">&times;</button>
+    </div>
+    <div class="cw-body">
+      <div class="cw-code-col">
+        <div class="cw-col-label" id="cw-code-label">Source code</div>
+        <div class="cw-lines" id="cw-lines" role="group" aria-labelledby="cw-code-label"></div>
+      </div>
+      <div class="cw-explain-col">
+        <div class="cw-col-label" id="cw-line-label">Line 1</div>
+        <div class="cw-explain" id="cw-explain" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="cw-foot">
+      <button type="button" class="btn btn-outline" onclick="cwStep(-1)">Previous line</button>
+      <span class="cw-count" id="cw-count" aria-hidden="true">1 / 1</span>
+      <button type="button" class="btn btn-outline" onclick="cwStep(1)">Next line</button>
+    </div>
+  </div>
+</div>
 
 
   <!-- ═══════════════════════════════════════════════════════════════════════
@@ -4831,6 +4937,7 @@ function showPage(id, el, options = {}) {
   if (quizzes[id]) renderQuiz(id);
   // Practice Quiz page init
   if (id === 'practiceQuiz') { pqInit(); pqShowScreen('setup'); }
+  if (id === 'codeExamples') ceInit();
   // Terminology page init
   if (id === 'terminology') {
     const searchEl = document.getElementById('term-search-input');
@@ -4942,6 +5049,7 @@ function topicCodeHtml(t, id) {
   const lang = String(t.codeLang || 'python').toLowerCase();
   const cls = lang.replace(/[^a-z0-9+#-]/g, '') || 'text';
   const label = CODE_LANG_NAMES[lang] || String(t.codeLang || 'Code');
+  if (typeof cwGuideMode === 'function' && cwGuideMode()) return cwTopicCodeHtml(t, id, label);
   const items = codeExplainItems(t.codeExplain);
   const cid = `code-${id}`;
   const walk = items.length ? `<div class="code-explain"><h4>🧭 Walk through the code</h4><ol>${items.map((x) => `<li>${x.line ? `<span class="code-line">Line ${x.line}</span> ` : ''}${sbInlineCode(x.text)}</li>`).join('')}</ol></div>` : '';
@@ -4956,6 +5064,171 @@ function fcExtraHtml(card) {
   return notes + link;
 }
 /* MS-V3-RENDER-END */
+/* MS-V15-CODE-BEGIN: course.config.js code: { walkthrough: 'list' | 'guide', examplesPage: false | true } */
+function cwConfig() { return (window.COURSE && COURSE.code) || {}; }
+function cwGuideMode() { return cwConfig().walkthrough === 'guide'; }
+const CW_PY_KEYWORDS = new Set(['False','None','True','and','as','assert','async','await','break','class','continue','def','del','elif','else','except','finally','for','from','global','if','import','in','is','lambda','nonlocal','not','or','pass','raise','return','try','while','with','yield','match','case']);
+const CW_PY_BUILTINS = new Set(['print','len','range','str','int','float','dict','list','set','tuple','open','enumerate','zip','isinstance','type','sorted','min','max','sum','any','all','bool','repr','super','object','Exception','ValueError','KeyError','TypeError','RuntimeError','self']);
+/** Python syntax highlighting (VS Code Dark+ colours). Input is raw code; output is escaped HTML. */
+function cwHighlightPython(raw) {
+  const src = String(raw || '');
+  let out = '', i = 0;
+  const span = (cls, t) => '<span class="' + cls + '">' + sbEscHtml(t) + '</span>';
+  const readString = (start) => {
+    const q = src[start];
+    if (src.slice(start, start + 3) === q + q + q) { let j = start + 3; while (j < src.length && src.slice(j, j + 3) !== q + q + q) j++; return Math.min(j + 3, src.length); }
+    let j = start + 1;
+    while (j < src.length && src[j] !== '\n') { if (src[j] === '\\') { j += 2; continue; } if (src[j] === q) { j++; break; } j++; }
+    return j;
+  };
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '#') { let j = i; while (j < src.length && src[j] !== '\n') j++; out += span('py-c', src.slice(i, j)); i = j; continue; }
+    if (c === "'" || c === '"') { const j = readString(i); out += span('py-s', src.slice(i, j)); i = j; continue; }
+    if (c === '@') { let j = i + 1; while (j < src.length && /[A-Za-z0-9_.]/.test(src[j])) j++; if (j > i + 1) { out += span('py-d', src.slice(i, j)); i = j; continue; } }
+    if (/[0-9]/.test(c) && (i === 0 || !/[A-Za-z_]/.test(src[i - 1]))) { let j = i; while (j < src.length && /[0-9_.]/.test(src[j])) j++; out += span('py-n', src.slice(i, j)); i = j; continue; }
+    if (/[A-Za-z_]/.test(c)) {
+      let j = i; while (j < src.length && /[A-Za-z0-9_]/.test(src[j])) j++;
+      const w = src.slice(i, j);
+      const cls = CW_PY_KEYWORDS.has(w) ? 'py-k' : CW_PY_BUILTINS.has(w) ? 'py-b' : (src[j] === '(' ? 'py-f' : '');
+      out += cls ? span(cls, w) : sbEscHtml(w); i = j; continue;
+    }
+    out += sbEscHtml(c); i++;
+  }
+  return out;
+}
+function cwHighlight(code, lang) { return /^(python|py)$/i.test(String(lang || 'python')) ? cwHighlightPython(code) : sbEscHtml(code); }
+/** One explanation per code line: codeExplain entries with a line number go to that line, plain strings in order. */
+function cwExplainByLine(t, lineCount) {
+  const out = new Array(lineCount).fill('');
+  codeExplainItems(t.codeExplain).forEach((x, k) => { const n = (x.line || k + 1) - 1; if (n >= 0 && n < lineCount && !out[n]) out[n] = x.text; });
+  return out;
+}
+const CW_SAMPLES = {};
+function cwTopicCodeHtml(t, id, label) {
+  const cid = `code-${id}`;
+  CW_SAMPLES[id] = t;
+  const hasGuide = codeExplainItems(t.codeExplain).length > 0;
+  return `<div class="cw-wrap"><div class="cw-toolbar"><span class="cw-label">${sbEscHtml(label)} example</span><span class="cw-actions">${hasGuide ? `<button type="button" class="cw-btn" onclick="cwOpen('${sbEscHtml(id)}', this)">Line-by-line guide</button>` : ''}<button type="button" class="cw-btn" aria-label="Copy ${sbEscHtml(label)} code" onclick="sbCopyCode('${cid}', this)">Copy</button><span class="gs-sr-only" id="${cid}-st" role="status" aria-live="polite"></span></span></div><pre class="cw-code" id="${cid}" tabindex="0" aria-label="${sbEscHtml(label)} code sample">${cwHighlight(t.code, t.codeLang)}</pre></div>`;
+}
+let _cw = { lines: [], explain: [], idx: 0, lang: 'python', returnFocus: null, inline: null };
+function cwLinesHtml(onclickFn) {
+  return _cw.lines.map((line, i) => `<button type="button" class="cw-line" data-i="${i}" aria-current="${i === _cw.idx}" aria-label="Line ${i + 1}" onclick="${onclickFn}(${i})"><span class="cw-lnum" aria-hidden="true">${i + 1}</span><span class="cw-line-code">${cwHighlight(line, _cw.lang) || ' '}</span></button>`).join('');
+}
+function cwLoad(t) {
+  const lines = String(t.code || '').replace(/\r\n/g, '\n').split('\n');
+  _cw.lines = lines; _cw.explain = cwExplainByLine(t, lines.length); _cw.lang = t.codeLang || 'python'; _cw.idx = 0;
+}
+function cwOpen(id, btn) {
+  const t = CW_SAMPLES[id];
+  if (!t) return;
+  cwLoad(t);
+  _cw.returnFocus = btn || document.activeElement;
+  document.getElementById('cw-title').textContent = t.title || 'Code walkthrough';
+  const dlg = document.getElementById('cw-dialog');
+  dlg.hidden = false;
+  document.body.style.overflow = 'hidden';
+  cwRender();
+  const cur = dlg.querySelector('.cw-line[aria-current="true"]');
+  (cur || dlg.querySelector('.cw-close')).focus();
+}
+function cwClose() {
+  const dlg = document.getElementById('cw-dialog');
+  if (!dlg || dlg.hidden) return;
+  dlg.hidden = true;
+  document.body.style.overflow = '';
+  if (_cw.returnFocus && document.contains(_cw.returnFocus)) _cw.returnFocus.focus();
+}
+function cwSelect(i, keepFocus) {
+  _cw.idx = Math.max(0, Math.min(i, _cw.lines.length - 1));
+  cwRender();
+  if (keepFocus) { const cur = document.querySelector('#cw-lines .cw-line[aria-current="true"]'); if (cur) cur.focus(); }
+}
+function cwStep(d) { cwSelect(_cw.idx + d); }
+function cwRender() {
+  const box = document.getElementById('cw-lines');
+  box.innerHTML = cwLinesHtml('cwSelect');
+  document.getElementById('cw-explain').innerHTML = sbInlineCode(_cw.explain[_cw.idx] || '');
+  document.getElementById('cw-line-label').textContent = 'Line ' + (_cw.idx + 1) + ' explanation';
+  document.getElementById('cw-count').textContent = (_cw.idx + 1) + ' / ' + _cw.lines.length;
+  const cur = box.querySelector('.cw-line[aria-current="true"]');
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('keydown', (e) => {
+  const dlg = document.getElementById('cw-dialog');
+  if (!dlg || dlg.hidden) return;
+  if (e.key === 'Escape') { cwClose(); e.preventDefault(); return; }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { cwSelect(_cw.idx + 1, true); e.preventDefault(); return; }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { cwSelect(_cw.idx - 1, true); e.preventDefault(); return; }
+  if (e.key === 'Tab') {
+    const f = [...dlg.querySelectorAll('button')].filter((b) => b.offsetParent !== null && (!b.classList.contains('cw-line') || b.getAttribute('aria-current') === 'true'));
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+    else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+  }
+});
+/* Code examples page */
+let _ce = null;
+function ceEntries() {
+  const out = [];
+  APP_CHAPTER_IDS.forEach((ch) => (TOPICS[ch] || []).forEach((t, i) => { if (t && typeof t.code === 'string' && t.code.trim()) out.push({ ch, i, t }); }));
+  return out;
+}
+function ceInit() {
+  const all = ceEntries();
+  const nav = document.getElementById('ce-nav');
+  if (!nav) return;
+  if (!_ce && all.length) _ce = { ch: all[0].ch, i: all[0].i };
+  document.getElementById('ce-count').textContent = String(all.length);
+  let html = '', last = '';
+  all.forEach(({ ch, i, t }) => {
+    if (ch !== last) { html += `<div class="ce-mod">${sbEscHtml(chapterTitles[ch] || ch)}</div>`; last = ch; }
+    const cur = _ce && _ce.ch === ch && _ce.i === i;
+    html += `<button type="button" class="ce-item" aria-current="${cur}" onclick="ceShow('${ch}', ${i})">${sbEscHtml(t.title)}</button>`;
+  });
+  nav.innerHTML = html || '<p style="padding:10px">No code samples yet.</p>';
+  if (_ce) ceShow(_ce.ch, _ce.i, true);
+}
+function ceShow(ch, i, noNav) {
+  const t = (TOPICS[ch] || [])[i];
+  const view = document.getElementById('ce-view');
+  if (!t || !view) return;
+  _ce = { ch, i };
+  const label = CODE_LANG_NAMES[String(t.codeLang || 'python').toLowerCase()] || String(t.codeLang || 'Code');
+  const hasGuide = codeExplainItems(t.codeExplain).length > 0;
+  view.innerHTML = `<h4 class="ce-title">${sbEscHtml(t.title)}</h4><div class="ce-lesson">${sbEscHtml(chapterTitles[ch] || ch)}${t.lesson ? ' — ' + sbEscHtml(t.lesson) : ''}</div>`
+    + `<div class="cw-toolbar"><span class="cw-label">${sbEscHtml(label)} example</span><span class="cw-actions">${hasGuide ? `<button type="button" class="cw-btn" id="ce-guide-btn" aria-expanded="false" onclick="ceToggleGuide()">Line-by-line guide</button>` : ''}<button type="button" class="cw-btn" aria-label="Copy ${sbEscHtml(label)} code" onclick="sbCopyCode('ce-code', this)">Copy</button><span class="gs-sr-only" id="ce-code-st" role="status" aria-live="polite"></span></span></div>`
+    + `<pre class="cw-code" id="ce-code" tabindex="0" aria-label="${sbEscHtml(label)} code sample">${cwHighlight(t.code, t.codeLang)}</pre><div id="ce-guide" hidden></div>`;
+  if (!noNav) document.querySelectorAll('#ce-nav .ce-item').forEach((b) => b.setAttribute('aria-current', String(b.getAttribute('onclick') === `ceShow('${ch}', ${i})`)));
+}
+function ceToggleGuide() {
+  const g = document.getElementById('ce-guide'), pre = document.getElementById('ce-code'), btn = document.getElementById('ce-guide-btn');
+  if (!g || !_ce) return;
+  const open = g.hidden;
+  g.hidden = !open; pre.hidden = open;
+  btn.textContent = open ? 'Hide guide' : 'Line-by-line guide';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) { cwLoad(TOPICS[_ce.ch][_ce.i]); ceRenderGuide(); }
+}
+function ceSelect(i) { _cw.idx = Math.max(0, Math.min(i, _cw.lines.length - 1)); ceRenderGuide(); const cur = document.querySelector('#ce-guide .cw-line[aria-current="true"]'); if (cur) cur.focus(); }
+function ceRenderGuide() {
+  const g = document.getElementById('ce-guide');
+  g.innerHTML = `<div class="cw-body cw-inline"><div class="cw-code-col"><div class="cw-col-label" id="ce-code-label">Source code</div><div class="cw-lines" role="group" aria-labelledby="ce-code-label">${cwLinesHtml('ceSelect')}</div></div>`
+    + `<div class="cw-explain-col"><div class="cw-col-label">Line ${_cw.idx + 1} explanation</div><div class="cw-explain" aria-live="polite">${sbInlineCode(_cw.explain[_cw.idx] || '')}</div></div></div>`
+    + `<div class="cw-inline-foot"><button type="button" class="btn btn-outline" onclick="ceSelect(${_cw.idx - 1})">Previous line</button><span class="cw-count" aria-hidden="true">${_cw.idx + 1} / ${_cw.lines.length}</span><button type="button" class="btn btn-outline" onclick="ceSelect(${_cw.idx + 1})">Next line</button></div>`;
+  const cur = g.querySelector('.cw-line[aria-current="true"]');
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+}
+function cwSetup() {
+  if (typeof chapterTitles === 'object') chapterTitles.codeExamples = 'Code examples';
+  const on = !!cwConfig().examplesPage && ceEntries().length > 0;
+  const link = document.getElementById('nav-codeExamples');
+  if (link) link.hidden = !on;
+  if (!on) { const pg = document.getElementById('page-codeExamples'); if (pg) pg.remove(); }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cwSetup); else cwSetup();
+/* MS-V15-CODE-END */
 function sbCopyCode(id, btn) {
   const el = document.getElementById(id);
   if (!el) return;
